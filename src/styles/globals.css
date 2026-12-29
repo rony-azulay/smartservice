@@ -57,6 +57,7 @@
   /* Desktop layout: no desktop mockup exists, chosen for 1440px */
   --sidebar-width: 240px;
   --content-max-width: 1200px;
+  --filters-width: 320px;
 }
 
 *,

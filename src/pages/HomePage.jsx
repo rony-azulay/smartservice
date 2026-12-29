@@ -16,6 +16,7 @@ import ReminderCard from '../components/ReminderCard/ReminderCard.jsx'
 import StatCard from '../components/StatCard/StatCard.jsx'
 import { reminders, stats, user } from '../data/homeData.js'
 import styles from './HomePage.module.css'
+import layout from './pageLayout.module.css'
 
 const statIcons = {
   total: FolderOpen,
@@ -26,11 +27,11 @@ const statIcons = {
 
 export default function HomePage() {
   return (
-    <div className={styles.layout}>
-      <div className={styles.column}>
+    <div className={layout.layout}>
+      <div className={layout.column}>
         <Navbar userName={user.name} />
 
-        <main className={styles.main}>
+        <main className={layout.main}>
           <div>
             <h1>דף הבית</h1>
             <p className={styles.greeting}>שלום, {user.name}</p>

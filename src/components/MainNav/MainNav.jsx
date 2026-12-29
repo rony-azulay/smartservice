@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 import styles from './MainNav.module.css'
 
 const items = [
-  { to: '/', label: 'דף הבית', Icon: House },
+  { to: '/home', label: 'דף הבית', Icon: House },
   { to: '/requests', label: 'הפניות שלי', Icon: FileText },
   { to: '/reminders', label: 'תזכורות', Icon: Bell },
   { to: '/profile', label: 'הפרופיל שלי', Icon: User },

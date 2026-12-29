@@ -1,0 +1,31 @@
+.content {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.message {
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.message:not(:empty) {
+  padding: var(--space-32) 0;
+}
+
+@media (min-width: 1024px) {
+  .content {
+    grid-template-columns: var(--filters-width) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-32);
+  }
+
+  .results {
+    gap: var(--space-16);
+  }
+}

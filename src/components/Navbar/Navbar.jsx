@@ -5,7 +5,7 @@ import styles from './Navbar.module.css'
 export default function Navbar({ userName }) {
   return (
     <header className={styles.navbar}>
-      <Link to="/" className={styles.brand}>
+      <Link to="/home" className={styles.brand}>
         <span className={styles.logo}>
           <GraduationCap aria-hidden="true" />
         </span>

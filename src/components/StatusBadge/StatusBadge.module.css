@@ -1,0 +1,22 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 0 var(--space-8);
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+.badge svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.waiting {
+  background: var(--color-waiting-bg);
+}
+
+.answered {
+  background: var(--color-active-bg);
+  color: var(--color-active-text);
+}
