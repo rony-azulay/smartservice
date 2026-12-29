@@ -45,6 +45,18 @@
   --button-min-height: 48px;
   --card-padding: var(--space-16);
   --shadow-card: 0 1px 4px rgb(38 38 38 / 0.1);
+  --border-width: 1px;
+  --focus-width: 2px;
+  --line-height: 1.4;
+
+  /* Component sizes: measured from the mockups */
+  --icon-size: 20px;
+  --icon-box-size: 32px;
+  --avatar-size: 40px;
+
+  /* Desktop layout: no desktop mockup exists, chosen for 1440px */
+  --sidebar-width: 240px;
+  --content-max-width: 1200px;
 }
 
 *,
@@ -60,6 +72,7 @@ body {
   font-family: var(--font-family);
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-body);
+  line-height: var(--line-height);
 }
 
 h1,
@@ -81,3 +94,16 @@ textarea {
   font: inherit;
   color: inherit;
 }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--color-primary);
+  outline-offset: var(--focus-width);
+}
+
+/* Breakpoint: desktop starts at 1024px. CSS variables do not work inside
+   @media, so component files repeat this number. */

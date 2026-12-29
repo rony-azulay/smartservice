@@ -1,0 +1,86 @@
+import {
+  Bell,
+  Calendar,
+  ChevronLeft,
+  CircleCheck,
+  Clock,
+  FolderOpen,
+  Plus,
+} from 'lucide-react'
+import { Link } from 'react-router-dom'
+import Button from '../components/Button/Button.jsx'
+import Footer from '../components/Footer/Footer.jsx'
+import MainNav from '../components/MainNav/MainNav.jsx'
+import Navbar from '../components/Navbar/Navbar.jsx'
+import ReminderCard from '../components/ReminderCard/ReminderCard.jsx'
+import StatCard from '../components/StatCard/StatCard.jsx'
+import { reminders, stats, user } from '../data/homeData.js'
+import styles from './HomePage.module.css'
+
+const statIcons = {
+  total: FolderOpen,
+  waiting: Clock,
+  answered: CircleCheck,
+  reminders: Bell,
+}
+
+export default function HomePage() {
+  return (
+    <div className={styles.layout}>
+      <div className={styles.column}>
+        <Navbar userName={user.name} />
+
+        <main className={styles.main}>
+          <div>
+            <h1>דף הבית</h1>
+            <p className={styles.greeting}>שלום, {user.name}</p>
+          </div>
+
+          <section className={styles.stats} aria-label="סיכום פניות">
+            {stats.map(({ id, label, value }) => (
+              <StatCard
+                key={id}
+                label={label}
+                value={value}
+                icon={statIcons[id]}
+                tone={id === 'answered' ? 'positive' : 'neutral'}
+              />
+            ))}
+          </section>
+
+          <Button to="/requests/new" icon={Plus}>
+            תיעוד פנייה חדשה
+          </Button>
+
+          <section aria-labelledby="reminders-title">
+            <div className={styles.sectionHeader}>
+              <h2 id="reminders-title" className={styles.sectionTitle}>
+                <Calendar aria-hidden="true" />
+                תזכורות קרובות
+              </h2>
+              <Link to="/reminders" className={styles.allLink}>
+                לכל התזכורות
+                <ChevronLeft aria-hidden="true" />
+              </Link>
+            </div>
+            <div className={styles.reminders}>
+              {reminders.map(({ id, title, source, time }) => (
+                <ReminderCard
+                  key={id}
+                  title={title}
+                  source={source}
+                  time={time}
+                  to="/reminders"
+                />
+              ))}
+            </div>
+          </section>
+        </main>
+
+        <Footer />
+      </div>
+
+      <MainNav />
+    </div>
+  )
+}

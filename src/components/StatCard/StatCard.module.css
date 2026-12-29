@@ -1,0 +1,43 @@
+.card {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--card-padding);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Keeps the numbers aligned when one label wraps and its neighbour does not */
+.card > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.value {
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-heading);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--icon-box-size);
+  height: var(--icon-box-size);
+  border-radius: var(--radius);
+}
+
+.icon svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.neutral {
+  background: var(--color-secondary);
+}
+
+.positive {
+  background: var(--color-active-bg);
+}

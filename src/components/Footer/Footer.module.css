@@ -1,0 +1,14 @@
+/* Hidden on mobile: the mockup ends with the bottom navigation bar */
+.footer {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .footer {
+    display: block;
+    margin: 0 var(--space-48);
+    padding: var(--space-24) 0;
+    border-top: var(--border-width) solid var(--color-divider);
+    color: var(--color-text-secondary);
+  }
+}
