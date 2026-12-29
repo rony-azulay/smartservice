@@ -1,0 +1,83 @@
+/* SmartService design tokens. Source of truth: DESIGN.md */
+:root {
+  /* Colors: defined in DESIGN.md */
+  --color-primary: #687453;
+  --color-secondary: #E8DFD2;
+  --color-accent: #A67C52;
+  --color-background: #FAF8F4;
+  --color-text: #262626;
+  --color-error: #B91C1C;
+  --color-success: #15803D;
+  --color-surface: #FFFFFF;
+
+  /* Colors: derived from the mockups */
+  --color-on-primary: var(--color-surface);
+  --color-active-bg: #E8F4CB; /* active nav item, "reply received" badge */
+  --color-active-text: #193A01;
+  --color-waiting-bg: #F5EBDA; /* "waiting" badge, reminder chip */
+  --color-border: #D4D4D4;
+  --color-divider: #E5E6E6;
+  --color-text-secondary: #545356; /* subtitles, placeholders */
+
+  /* Disabled button: not shown in the mockups, DESIGN.md only says "gray" */
+  --color-disabled-bg: #D4D4D4;
+  --color-disabled-text: #545356;
+
+  /* Typography */
+  --font-family: 'Heebo Variable', 'Heebo', sans-serif;
+  --font-size-heading: 24px;
+  --font-size-body: 16px;
+  --font-size-label: 16px;
+  --font-weight-heading: 700;
+  --font-weight-body: 400;
+  --font-weight-label: 500;
+
+  /* Spacing: 8px base unit */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* Shape and components */
+  --radius: 12px;
+  --button-min-height: 48px;
+  --card-padding: var(--space-16);
+  --shadow-card: 0 1px 4px rgb(38 38 38 / 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-heading);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
