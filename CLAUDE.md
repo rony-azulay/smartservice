@@ -11,3 +11,10 @@
 - Mobile first (375px), then expand to desktop (1440px)
 - Work in small steps. After each one, tell me what to check in the browser
 - After I confirm a step works, commit it with a clear message
+
+# Wording rules (Hebrew interface)
+These override the text in the PNG files
+- Adding a request is called "הוספת פנייה" (button, page title), not "תיעוד פנייה חדשה"
+- The text under that title: "כאן רושמים פנייה שכבר שלחת למרצה או למזכירות."
+- Never use "גורם הפנייה". Where the value is only displayed, use "נשלחה אל"
+- Prefer simple words over "תיעוד" and "לתעד"

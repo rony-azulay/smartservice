@@ -1,5 +1,5 @@
 import { Bell, FileText, House, User } from 'lucide-react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import styles from './MainNav.module.css'
 
 const items = [
@@ -10,12 +10,16 @@ const items = [
 ]
 
 export default function MainNav() {
+  const { pathname } = useLocation()
+
   return (
     <nav className={styles.nav} aria-label="ניווט ראשי">
       {items.map(({ to, label, Icon }) => (
         <NavLink
           key={to}
           to={to}
+          /* The new request page highlights no item, as in its mockup */
+          end={pathname === '/requests/new'}
           className={({ isActive }) =>
             isActive ? `${styles.item} ${styles.active}` : styles.item
           }

@@ -1,0 +1,78 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+}
+
+.control {
+  width: 100%;
+  min-height: var(--button-min-height);
+  padding: var(--space-8) var(--space-16);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.control:focus {
+  border-color: var(--color-primary);
+  outline: var(--border-width) solid var(--color-primary);
+  outline-offset: 0;
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--color-error);
+  outline-color: var(--color-error);
+}
+
+.control::-webkit-calendar-picker-indicator {
+  padding: var(--space-8);
+  border-radius: var(--radius);
+  background-color: var(--color-waiting-bg);
+  cursor: pointer;
+}
+
+.control:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  opacity: 1;
+}
+
+textarea.control {
+  display: block;
+  resize: vertical;
+}
+
+.selectWrapper {
+  position: relative;
+}
+
+.selectWrapper select {
+  appearance: none;
+  padding-inline-end: var(--space-48);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.selectWrapper select:disabled {
+  cursor: not-allowed;
+}
+
+.selectWrapper svg {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--space-16);
+  width: var(--icon-size);
+  height: var(--icon-size);
+  margin-block: auto;
+  pointer-events: none;
+}
+
+.error {
+  color: var(--color-error);
+}

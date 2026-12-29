@@ -50,7 +50,7 @@ export default function HomePage() {
           </section>
 
           <Button to="/requests/new" icon={Plus}>
-            תיעוד פנייה חדשה
+            הוספת פנייה
           </Button>
 
           <section aria-labelledby="reminders-title">

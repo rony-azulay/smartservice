@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import HomePage from './pages/HomePage.jsx'
 import MyRequestsPage from './pages/MyRequestsPage.jsx'
+import NewRequestPage from './pages/NewRequestPage.jsx'
 
 export default function App() {
   return (
@@ -8,6 +9,7 @@ export default function App() {
       <Routes>
         <Route path="/home" element={<HomePage />} />
         <Route path="/requests" element={<MyRequestsPage />} />
+        <Route path="/requests/new" element={<NewRequestPage />} />
         {/* "/" and pages that are not built yet lead to the home page */}
         <Route path="*" element={<Navigate to="/home" replace />} />
       </Routes>
