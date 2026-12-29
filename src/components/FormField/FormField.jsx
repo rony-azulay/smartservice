@@ -7,12 +7,13 @@ import styles from './FormField.module.css'
   options: [{ value, label }], for 'select' only
   onChange(value)
   Other props (value, disabled, max...) go to the control itself.
-  Every field in the app is required, so nothing is marked as such on screen.
+  required is announced by screen readers only, never marked on screen.
 */
 export default function FormField({
   label,
   type = 'text',
   options = [],
+  required = true,
   error,
   onChange,
   ...rest
@@ -23,7 +24,7 @@ export default function FormField({
     ...rest,
     id,
     className: styles.control,
-    'aria-required': true,
+    'aria-required': required,
     'aria-invalid': Boolean(error),
     'aria-describedby': error ? errorId : undefined,
     onChange: (event) => onChange(event.target.value),

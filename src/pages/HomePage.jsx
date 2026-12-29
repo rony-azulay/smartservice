@@ -65,13 +65,13 @@ export default function HomePage() {
               </Link>
             </div>
             <div className={styles.reminders}>
-              {reminders.map(({ id, title, source, time }) => (
+              {reminders.map(({ id, requestId, title, source, time }) => (
                 <ReminderCard
                   key={id}
                   title={title}
                   source={source}
                   time={time}
-                  to="/reminders"
+                  to={`/requests/${requestId}`}
                 />
               ))}
             </div>

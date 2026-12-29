@@ -7,15 +7,18 @@ export const stats = [
   { id: 'reminders', label: 'תזכורות קרובות', value: 2 },
 ]
 
+/* requestId: the request in requestsData.js that the reminder is about */
 export const reminders = [
   {
     id: 1,
+    requestId: 5,
     title: 'מעקב אישור מועד ב׳ – סטטיסטיקה',
     source: 'מזכירות החוג לכלכלה',
     time: 'מחר, 10:00',
   },
   {
     id: 2,
+    requestId: 1,
     title: 'בדיקת מענה להארכת הגשה',
     source: 'ד״ר יעל אברהם',
     time: '24.12, 14:00',

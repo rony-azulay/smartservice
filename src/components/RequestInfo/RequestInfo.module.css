@@ -1,0 +1,41 @@
+.card {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--space-24);
+  margin: 0;
+  padding: var(--space-8) var(--card-padding);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Subgrid keeps the values of all rows aligned */
+.row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
+  padding: var(--space-8) 0;
+}
+
+.row + .row {
+  border-top: var(--border-width) solid var(--color-divider);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-weight: var(--font-weight-label);
+}
+
+.label svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  color: var(--color-accent);
+}
+
+.value {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

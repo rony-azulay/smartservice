@@ -28,6 +28,9 @@ const selects = [
 
 const noFilters = { search: '', subject: '', course: '', status: '' }
 
+/* 20.12.2026 -> 20.12.26 */
+const toShortDate = (date) => date.slice(0, 6) + date.slice(8)
+
 /* Every typed word must appear in the subject or the course */
 function matches(request, { search, subject, course, status }) {
   const text = `${request.subject} ${request.course}`
@@ -67,7 +70,7 @@ export default function MyRequestsPage() {
                   key={id}
                   subject={subject}
                   course={course}
-                  date={date}
+                  date={toShortDate(date)}
                   status={status}
                   to={`/requests/${id}`}
                 />
