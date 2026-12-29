@@ -14,7 +14,8 @@ import MainNav from '../components/MainNav/MainNav.jsx'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import ReminderCard from '../components/ReminderCard/ReminderCard.jsx'
 import StatCard from '../components/StatCard/StatCard.jsx'
-import { reminders, stats, user } from '../data/homeData.js'
+import { useUser } from '../context/UserContext.jsx'
+import { reminders, stats } from '../data/homeData.js'
 import styles from './HomePage.module.css'
 import layout from './pageLayout.module.css'
 
@@ -26,6 +27,7 @@ const statIcons = {
 }
 
 export default function HomePage() {
+  const { user } = useUser()
   return (
     <div className={layout.layout}>
       <div className={layout.column}>

@@ -1,19 +1,17 @@
-import { Save } from 'lucide-react'
+import { LogOut, Save } from 'lucide-react'
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import Button from '../components/Button/Button.jsx'
 import Footer from '../components/Footer/Footer.jsx'
 import FormField from '../components/FormField/FormField.jsx'
 import MainNav from '../components/MainNav/MainNav.jsx'
 import Navbar from '../components/Navbar/Navbar.jsx'
+import { useUser } from '../context/UserContext.jsx'
 import { courses } from '../data/coursesData.js'
-import { user } from '../data/homeData.js'
+import { studyYearOptions } from '../data/studyYears.js'
+import { getEmailError } from '../utils/validation.js'
 import styles from './ProfilePage.module.css'
 import layout from './pageLayout.module.css'
-
-const yearOptions = ['שנה א׳', 'שנה ב׳', 'שנה ג׳', 'שנה ד׳'].map((year) => ({
-  value: year,
-  label: year,
-}))
 
 /* In the order the fields appear on the page */
 const emptyMessages = {
@@ -25,13 +23,14 @@ const emptyMessages = {
 
 /* Returns the error message of a field, or undefined if it is valid */
 function getError(name, value) {
-  const text = value.trim()
-  if (!text) return emptyMessages[name]
-  if (name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return 'המייל לא נכתב נכון'
+  if (!value.trim()) return emptyMessages[name]
+  if (name === 'email') return getEmailError(value)
   return undefined
 }
 
 export default function ProfilePage() {
+  const navigate = useNavigate()
+  const { user, logout } = useUser()
   const [values, setValues] = useState({
     fullName: user.fullName,
     email: user.email,
@@ -57,6 +56,11 @@ export default function ProfilePage() {
     if (invalid.length > 0) event.currentTarget.elements[invalid[0]].focus()
   }
 
+  function handleLogout() {
+    logout()
+    navigate('/')
+  }
+
   const fieldProps = (name) => ({
     name,
     value: values[name],
@@ -80,7 +84,7 @@ export default function ProfilePage() {
               {...fieldProps('studyYear')}
               type="select"
               label="שנת לימודים"
-              options={yearOptions}
+              options={studyYearOptions}
             />
             <div className={styles.actions}>
               <p role="status" className={layout.message}>
@@ -105,6 +109,10 @@ export default function ProfilePage() {
               ))}
             </ul>
           </section>
+
+          <Button variant="secondary" icon={LogOut} onClick={handleLogout}>
+            התנתקות
+          </Button>
         </main>
 
         <Footer />

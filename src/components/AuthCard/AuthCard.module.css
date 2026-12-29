@@ -1,0 +1,32 @@
+.card {
+  display: grid;
+  gap: var(--space-24);
+  width: 100%;
+  max-width: var(--auth-card-width);
+  margin: var(--space-16) auto 0;
+  padding: var(--space-24) var(--card-padding);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.header,
+.bottom {
+  text-align: center;
+}
+
+.text {
+  color: var(--color-text-secondary);
+}
+
+.link {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-label);
+  text-decoration: underline;
+}
+
+@media (min-width: 1024px) {
+  .card {
+    padding: var(--space-32);
+  }
+}

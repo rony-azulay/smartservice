@@ -5,7 +5,7 @@ import MainNav from '../components/MainNav/MainNav.jsx'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import RequestCard from '../components/RequestCard/RequestCard.jsx'
 import RequestFilters from '../components/RequestFilters/RequestFilters.jsx'
-import { user } from '../data/homeData.js'
+import { useUser } from '../context/UserContext.jsx'
 import { requests, statusLabels } from '../data/requestsData.js'
 import styles from './MyRequestsPage.module.css'
 import layout from './pageLayout.module.css'
@@ -44,6 +44,7 @@ function matches(request, { search, subject, course, status }) {
 }
 
 export default function MyRequestsPage() {
+  const { user } = useUser()
   const [filters, setFilters] = useState(noFilters)
   const visible = requests.filter((request) => matches(request, filters))
 

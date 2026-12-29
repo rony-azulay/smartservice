@@ -1,7 +1,7 @@
 import { getUpcomingDate } from '../utils/date.js'
 
-export const user = {
-  name: 'נועה',
+/* Shown until someone registers */
+export const dummyUser = {
   fullName: 'נועה לוי',
   email: 'noa@example.com',
   studyField: 'מנהל עסקים ומערכות מידע',

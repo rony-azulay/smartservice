@@ -8,7 +8,7 @@ import MainNav from '../components/MainNav/MainNav.jsx'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import RequestInfo from '../components/RequestInfo/RequestInfo.jsx'
 import StatusBadge from '../components/StatusBadge/StatusBadge.jsx'
-import { user } from '../data/homeData.js'
+import { useUser } from '../context/UserContext.jsx'
 import { requests, statusLabels } from '../data/requestsData.js'
 import styles from './RequestDetailsPage.module.css'
 import layout from './pageLayout.module.css'
@@ -16,6 +16,7 @@ import layout from './pageLayout.module.css'
 const statusOptions = Object.entries(statusLabels).map(([value, label]) => ({ value, label }))
 
 export default function RequestDetailsPage() {
+  const { user } = useUser()
   const { id } = useParams()
   const navigate = useNavigate()
   const request = requests.find((item) => String(item.id) === id)

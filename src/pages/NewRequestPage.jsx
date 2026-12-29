@@ -6,8 +6,8 @@ import Footer from '../components/Footer/Footer.jsx'
 import FormField from '../components/FormField/FormField.jsx'
 import MainNav from '../components/MainNav/MainNav.jsx'
 import Navbar from '../components/Navbar/Navbar.jsx'
+import { useUser } from '../context/UserContext.jsx'
 import { courses, officeName } from '../data/coursesData.js'
-import { user } from '../data/homeData.js'
 import { getToday } from '../utils/date.js'
 import styles from './NewRequestPage.module.css'
 import layout from './pageLayout.module.css'
@@ -50,6 +50,7 @@ function getError(name, value) {
 }
 
 export default function NewRequestPage() {
+  const { user } = useUser()
   const navigate = useNavigate()
   const [errors, setErrors] = useState({})
   const [values, setValues] = useState(() => ({

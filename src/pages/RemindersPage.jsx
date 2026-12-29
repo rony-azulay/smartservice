@@ -6,7 +6,8 @@ import FormField from '../components/FormField/FormField.jsx'
 import MainNav from '../components/MainNav/MainNav.jsx'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import ReminderCard from '../components/ReminderCard/ReminderCard.jsx'
-import { reminders, user } from '../data/homeData.js'
+import { useUser } from '../context/UserContext.jsx'
+import { reminders } from '../data/homeData.js'
 import { requests } from '../data/requestsData.js'
 import { getToday } from '../utils/date.js'
 import styles from './RemindersPage.module.css'
@@ -35,6 +36,7 @@ function getError(name, value) {
 }
 
 export default function RemindersPage() {
+  const { user } = useUser()
   const [values, setValues] = useState({ request: '', date: '', time: '' })
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)

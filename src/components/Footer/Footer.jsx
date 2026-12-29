@@ -1,8 +1,9 @@
 import styles from './Footer.module.css'
 
-export default function Footer() {
+/* showOnMobile: for pages without the bottom navigation bar */
+export default function Footer({ showOnMobile = false }) {
   return (
-    <footer className={styles.footer}>
+    <footer className={showOnMobile ? styles.footer : `${styles.footer} ${styles.desktopOnly}`}>
       © {new Date().getFullYear()} SmartService
     </footer>
   )

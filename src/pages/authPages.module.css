@@ -1,0 +1,15 @@
+/* Shared by the login, forgot password and register pages */
+.form {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.link {
+  justify-self: start;
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.message {
+  text-align: center;
+}
