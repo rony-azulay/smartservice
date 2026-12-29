@@ -1,0 +1,41 @@
+.content {
+  display: grid;
+  gap: var(--space-32);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.formTitle {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-heading);
+}
+
+/* Takes no space in the form while there is no message */
+.message:empty {
+  position: absolute;
+}
+
+.message:not(:empty) {
+  padding: var(--space-16);
+  border-radius: var(--radius);
+  background: var(--color-waiting-bg);
+}
+
+@media (min-width: 1024px) {
+  .content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .list {
+    gap: var(--space-16);
+  }
+}

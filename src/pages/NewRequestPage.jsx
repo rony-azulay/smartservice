@@ -8,6 +8,7 @@ import MainNav from '../components/MainNav/MainNav.jsx'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import { courses, officeName } from '../data/coursesData.js'
 import { user } from '../data/homeData.js'
+import { getToday } from '../utils/date.js'
 import styles from './NewRequestPage.module.css'
 import layout from './pageLayout.module.css'
 
@@ -38,14 +39,6 @@ function getRecipients(course) {
 function getRecipientOptions(course) {
   if (!course) return [{ value: '', label: 'קודם בוחרים קורס' }]
   return getRecipients(course).map((name) => ({ value: name, label: name }))
-}
-
-/* Today in the user's time zone, as YYYY-MM-DD */
-function getToday() {
-  const now = new Date()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${now.getFullYear()}-${month}-${day}`
 }
 
 /* Returns the error message of a field, or undefined if it is valid */

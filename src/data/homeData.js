@@ -1,3 +1,5 @@
+import { getUpcomingDate } from '../utils/date.js'
+
 export const user = { name: 'נועה' }
 
 export const stats = [
@@ -7,7 +9,8 @@ export const stats = [
   { id: 'reminders', label: 'תזכורות קרובות', value: 2 },
 ]
 
-/* requestId: the request in requestsData.js that the reminder is about */
+/* requestId: the request in requestsData.js that the reminder is about.
+   The dates are relative to today, so the reminders are always upcoming. */
 export const reminders = [
   {
     id: 1,
@@ -21,6 +24,6 @@ export const reminders = [
     requestId: 1,
     title: 'בדיקת מענה להארכת הגשה',
     source: 'ד״ר יעל אברהם',
-    time: '24.12, 14:00',
+    time: `${getUpcomingDate(3)}, 14:00`,
   },
 ]

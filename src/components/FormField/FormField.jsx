@@ -3,7 +3,7 @@ import { useId } from 'react'
 import styles from './FormField.module.css'
 
 /*
-  type:    'text', 'select', 'textarea' or 'date'
+  type:    'text', 'select', 'textarea', 'date' or 'time'
   options: [{ value, label }], for 'select' only
   onChange(value)
   Other props (value, disabled, max...) go to the control itself.
@@ -49,7 +49,7 @@ export default function FormField({
         </div>
       )}
       {type === 'textarea' && <textarea rows={3} {...controlProps} />}
-      {(type === 'text' || type === 'date') && <input type={type} {...controlProps} />}
+      {['text', 'date', 'time'].includes(type) && <input type={type} {...controlProps} />}
 
       {error && (
         <p id={errorId} className={styles.error}>
