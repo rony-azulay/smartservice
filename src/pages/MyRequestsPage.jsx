@@ -1,5 +1,8 @@
+import { Inbox, Plus } from 'lucide-react'
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import Button from '../components/Button/Button.jsx'
+import EmptyState from '../components/EmptyState/EmptyState.jsx'
 import Footer from '../components/Footer/Footer.jsx'
 import MainNav from '../components/MainNav/MainNav.jsx'
 import Navbar from '../components/Navbar/Navbar.jsx'
@@ -7,6 +10,7 @@ import RequestCard from '../components/RequestCard/RequestCard.jsx'
 import RequestFilters from '../components/RequestFilters/RequestFilters.jsx'
 import { useUser } from '../context/UserContext.jsx'
 import { requests, statusLabels } from '../data/requestsData.js'
+import { toShortDate } from '../utils/date.js'
 import styles from './MyRequestsPage.module.css'
 import layout from './pageLayout.module.css'
 
@@ -28,9 +32,6 @@ const selects = [
 
 const noFilters = { search: '', subject: '', course: '', status: '' }
 
-/* 20.12.2026 -> 20.12.26 */
-const toShortDate = (date) => date.slice(0, 6) + date.slice(8)
-
 /* Every typed word must appear in the subject or the course */
 function matches(request, { search, subject, course, status }) {
   const text = `${request.subject} ${request.course}`
@@ -46,6 +47,9 @@ function matches(request, { search, subject, course, status }) {
 export default function MyRequestsPage() {
   const { user } = useUser()
   const [filters, setFilters] = useState(noFilters)
+  const [searchParams] = useSearchParams()
+  // The dummy data always has requests, so /requests?view=empty shows the empty state
+  const isEmpty = requests.length === 0 || searchParams.get('view') === 'empty'
   const visible = requests.filter((request) => matches(request, filters))
 
   return (
@@ -54,34 +58,45 @@ export default function MyRequestsPage() {
         <Navbar userName={user.name} />
 
         <main className={layout.main}>
-          <h1>הפניות שלי</h1>
+          <h1 className={isEmpty ? styles.centeredTitle : undefined}>הפניות שלי</h1>
 
-          <div className={styles.content}>
-            <RequestFilters
-              values={filters}
-              selects={selects}
-              onChange={(name, value) =>
-                setFilters((current) => ({ ...current, [name]: value }))
-              }
+          {isEmpty ? (
+            <EmptyState
+              icon={Inbox}
+              title="עדיין אין פניות"
+              text="כאן יופיעו הפניות שלך אחרי שתוסיפי פנייה."
+              action={{ label: 'הוספת פנייה', to: '/requests/new', icon: Plus }}
             />
+          ) : (
+            <div className={styles.content}>
+              <RequestFilters
+                values={filters}
+                selects={selects}
+                onChange={(name, value) =>
+                  setFilters((current) => ({ ...current, [name]: value }))
+                }
+              />
 
-            <div className={styles.results}>
-              {visible.map(({ id, subject, course, date, status }) => (
-                <RequestCard
-                  key={id}
-                  subject={subject}
-                  course={course}
-                  date={toShortDate(date)}
-                  status={status}
-                  to={`/requests/${id}`}
-                />
-              ))}
-              <p role="status" className={styles.message}>
-                {visible.length === 0 && 'לא נמצאו פניות שמתאימות לחיפוש'}
-              </p>
-              <Button variant="secondary">היסטוריה</Button>
+              <div className={styles.results}>
+                {visible.map(({ id, subject, course, date, status }) => (
+                  <RequestCard
+                    key={id}
+                    subject={subject}
+                    course={course}
+                    date={toShortDate(date)}
+                    status={status}
+                    to={`/requests/${id}`}
+                  />
+                ))}
+                <p role="status" className={styles.message}>
+                  {visible.length === 0 && 'לא נמצאו פניות שמתאימות לחיפוש'}
+                </p>
+                <Button to="/history" variant="secondary">
+                  היסטוריה
+                </Button>
+              </div>
             </div>
-          </div>
+          )}
         </main>
 
         <Footer />

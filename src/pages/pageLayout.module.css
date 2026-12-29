@@ -1,4 +1,4 @@
-/* Page frame and form message, shared by the pages */
+/* Page frame, title with a back arrow and form message, shared by the pages */
 .layout {
   display: flex;
   flex-direction: column;
@@ -18,6 +18,21 @@
   flex-direction: column;
   gap: var(--space-16);
   padding: 0 var(--space-24) var(--space-24);
+}
+
+/* Title with a back arrow */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* The negative margin lines the arrow itself up with the page edge */
+.back {
+  display: grid;
+  padding: var(--space-8);
+  margin-inline-start: calc(-1 * var(--space-8));
+  border-radius: var(--radius);
 }
 
 /* Message after a form is submitted. Takes no space while it is empty. */

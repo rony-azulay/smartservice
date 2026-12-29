@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { UserProvider } from './context/UserContext.jsx'
 import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx'
+import HistoryPage from './pages/HistoryPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import LandingPage from './pages/LandingPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/requests" element={<MyRequestsPage />} />
           <Route path="/requests/new" element={<NewRequestPage />} />
           <Route path="/requests/:id" element={<RequestDetailsPage />} />
+          <Route path="/history" element={<HistoryPage />} />
           <Route path="/reminders" element={<RemindersPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           {/* Unknown addresses lead to the home page */}

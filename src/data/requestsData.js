@@ -5,7 +5,7 @@ export const statusLabels = {
 
 /*
   3 waiting + 5 answered, matching the numbers in homeData.js.
-  answer is empty while the request is waiting.
+  answer and answerDate are empty while the request is waiting.
 */
 export const requests = [
   {
@@ -17,6 +17,7 @@ export const requests = [
     status: 'waiting',
     content: 'בקשה להארכת מועד הגשת המטלה בקורס חשבונאות.',
     answer: '',
+    answerDate: '',
   },
   {
     id: 2,
@@ -27,6 +28,7 @@ export const requests = [
     status: 'answered',
     content: 'הבחינה נקבעה ליום שבו יש לי בחינה נוספת. האם אפשר להיבחן במועד אחר?',
     answer: 'אפשר להיבחן במועד ב׳. אין צורך באישור נוסף.',
+    answerDate: '21.12.2026',
   },
   {
     id: 3,
@@ -37,6 +39,7 @@ export const requests = [
     status: 'waiting',
     content: 'האם הפרק על סגנונות ניהול נכלל בחומר לבחינה?',
     answer: '',
+    answerDate: '',
   },
   {
     id: 4,
@@ -47,6 +50,7 @@ export const requests = [
     status: 'answered',
     content: 'בקשה לקבלת אישור לימודים לשנה הנוכחית.',
     answer: 'האישור מוכן ונשלח אלייך במייל.',
+    answerDate: '10.12.2026',
   },
   {
     id: 5,
@@ -57,6 +61,7 @@ export const requests = [
     status: 'waiting',
     content: 'בקשה לאישור מועד ב׳ בקורס סטטיסטיקה.',
     answer: '',
+    answerDate: '',
   },
   {
     id: 6,
@@ -67,6 +72,7 @@ export const requests = [
     status: 'answered',
     content: 'בקשה להארכת מועד הגשת העבודה המסכמת בשבוע.',
     answer: 'הבקשה אושרה. אפשר להגיש עד 17.12.2026.',
+    answerDate: '04.12.2026',
   },
   {
     id: 7,
@@ -77,6 +83,7 @@ export const requests = [
     status: 'answered',
     content: 'האם מותר להשתמש בדף נוסחאות בבחינה?',
     answer: 'כן, דף הנוסחאות יצורף לשאלון הבחינה.',
+    answerDate: '01.12.2026',
   },
   {
     id: 8,
@@ -87,5 +94,6 @@ export const requests = [
     status: 'answered',
     content: 'האם אפשר להקדים את מועד הבחינה בקורס?',
     answer: 'אי אפשר להקדים את הבחינה. המועד נשאר כפי שפורסם.',
+    answerDate: '29.11.2026',
   },
 ]

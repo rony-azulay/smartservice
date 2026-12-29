@@ -1,0 +1,19 @@
+.month {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.monthTitle {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-heading);
+}
+
+.answerTime {
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 1024px) {
+  .month {
+    gap: var(--space-16);
+  }
+}

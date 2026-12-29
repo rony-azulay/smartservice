@@ -1,3 +1,8 @@
+/* The empty state is centered, including the page title */
+.centeredTitle {
+  text-align: center;
+}
+
 .content {
   display: grid;
   gap: var(--space-16);

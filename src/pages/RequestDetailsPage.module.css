@@ -1,17 +1,3 @@
-.header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-}
-
-/* The negative margin lines the arrow itself up with the page edge */
-.back {
-  display: grid;
-  padding: var(--space-8);
-  margin-inline-start: calc(-1 * var(--space-8));
-  border-radius: var(--radius);
-}
-
 .status {
   margin-inline-start: auto;
 }

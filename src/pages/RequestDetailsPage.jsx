@@ -35,8 +35,8 @@ export default function RequestDetailsPage() {
         <Navbar userName={user.name} />
 
         <main className={layout.main}>
-          <div className={styles.header}>
-            <Link to="/requests" className={styles.back} aria-label="חזרה לפניות">
+          <div className={layout.header}>
+            <Link to="/requests" className={layout.back} aria-label="חזרה לפניות">
               <ChevronRight aria-hidden="true" />
             </Link>
             <h1>פרטי פנייה</h1>

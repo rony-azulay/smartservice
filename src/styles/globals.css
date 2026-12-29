@@ -54,6 +54,8 @@
   --icon-size: 20px;
   --icon-box-size: 32px;
   --avatar-size: 40px;
+  --empty-circle-size: 96px;
+  --empty-icon-size: 48px;
 
   /* Desktop layout: no desktop mockup exists, chosen for 1440px */
   --sidebar-width: 240px;
