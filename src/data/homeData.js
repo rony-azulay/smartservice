@@ -1,6 +1,12 @@
 import { getUpcomingDate } from '../utils/date.js'
 
-export const user = { name: 'נועה' }
+export const user = {
+  name: 'נועה',
+  fullName: 'נועה לוי',
+  email: 'noa@example.com',
+  studyField: 'מנהל עסקים ומערכות מידע',
+  studyYear: 'שנה א׳',
+}
 
 export const stats = [
   { id: 'total', label: 'סך הפניות', value: 8 },

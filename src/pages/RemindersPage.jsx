@@ -105,7 +105,7 @@ export default function RemindersPage() {
                 min={getToday()}
               />
               <FormField {...fieldProps('time')} type="time" label="באיזו שעה?" />
-              <p role="status" className={styles.message}>
+              <p role="status" className={layout.message}>
                 {submitted && 'התזכורת עוד לא נשמרת. נוסיף את השמירה בהמשך.'}
               </p>
               <Button type="submit" icon={Plus}>

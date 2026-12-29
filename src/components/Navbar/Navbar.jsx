@@ -11,9 +11,9 @@ export default function Navbar({ userName }) {
         </span>
         SmartService
       </Link>
-      <span className={styles.avatar} role="img" aria-label={userName}>
+      <Link to="/profile" className={styles.avatar} aria-label="הפרופיל שלי">
         {userName.charAt(0)}
-      </span>
+      </Link>
     </header>
   )
 }
