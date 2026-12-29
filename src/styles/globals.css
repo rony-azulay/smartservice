@@ -42,6 +42,7 @@
 
   /* Shape and components */
   --radius: 12px;
+  --radius-round: 50%; /* avatar */
   --button-min-height: 48px;
   --card-padding: var(--space-16);
   --shadow-card: 0 1px 4px rgb(38 38 38 / 0.1);

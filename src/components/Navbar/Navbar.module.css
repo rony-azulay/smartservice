@@ -29,7 +29,7 @@
 .avatar {
   width: var(--avatar-size);
   height: var(--avatar-size);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--color-secondary);
   font-weight: var(--font-weight-label);
 }
