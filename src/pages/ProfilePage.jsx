@@ -1,4 +1,4 @@
-import { LogOut, Save } from 'lucide-react'
+import { LogOut, Plus, Save } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '../components/Button/Button.jsx'
@@ -7,8 +7,8 @@ import FormField from '../components/FormField/FormField.jsx'
 import MainNav from '../components/MainNav/MainNav.jsx'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import { useUser } from '../context/UserContext.jsx'
-import { courses } from '../data/coursesData.js'
 import { studyYearOptions } from '../data/studyYears.js'
+import { useForm } from '../hooks/useForm.js'
 import { getEmailError } from '../utils/validation.js'
 import styles from './ProfilePage.module.css'
 import layout from './pageLayout.module.css'
@@ -28,9 +28,16 @@ function getError(name, value) {
   return undefined
 }
 
+const emptyCourseMessages = {
+  courseName: 'צריך לכתוב את שם הקורס',
+  lecturerName: 'צריך לכתוב את שם המרצה',
+}
+
+const normalize = (text) => text.trim().replace(/\s+/g, ' ')
+
 export default function ProfilePage() {
   const navigate = useNavigate()
-  const { user, logout } = useUser()
+  const { user, courses, addCourse, logout } = useUser()
   const [values, setValues] = useState({
     fullName: user.fullName,
     email: user.email,
@@ -54,6 +61,20 @@ export default function ProfilePage() {
     // No backend yet: nothing is saved, the page only says so
     setSubmitted(invalid.length === 0)
     if (invalid.length > 0) event.currentTarget.elements[invalid[0]].focus()
+  }
+
+  /* The course form is separate from the personal details form */
+  const courseForm = useForm({ courseName: '', lecturerName: '' }, (name, value) => {
+    const text = normalize(value)
+    if (!text) return emptyCourseMessages[name]
+    const exists = courses.some((course) => course.name.toLowerCase() === text.toLowerCase())
+    if (name === 'courseName' && exists) return 'הקורס הזה כבר ברשימה'
+    return undefined
+  })
+
+  function handleAddCourse({ courseName, lecturerName }) {
+    addCourse({ name: normalize(courseName), lecturer: normalize(lecturerName) })
+    courseForm.reset()
   }
 
   function handleLogout() {
@@ -108,6 +129,23 @@ export default function ProfilePage() {
                 </li>
               ))}
             </ul>
+
+            <div className={styles.addCourse}>
+              <p>מוסיפים קורס ומרצה פעם אחת, והשם יופיע לבד כשמוסיפים פנייה.</p>
+              <form
+                className={styles.form}
+                onSubmit={courseForm.handleSubmit(handleAddCourse)}
+                noValidate
+              >
+                <FormField {...courseForm.fieldProps('courseName')} label="שם הקורס" />
+                <FormField {...courseForm.fieldProps('lecturerName')} label="שם המרצה" />
+                <div className={styles.actions}>
+                  <Button type="submit" variant="secondary" icon={Plus}>
+                    הוספת קורס
+                  </Button>
+                </div>
+              </form>
+            </div>
           </section>
 
           <Button variant="secondary" icon={LogOut} onClick={handleLogout}>

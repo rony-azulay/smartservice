@@ -28,5 +28,10 @@ export function useForm(initialValues, getError) {
     else onValid(values)
   }
 
-  return { fieldProps, handleSubmit }
+  const reset = () => {
+    setValues(initialValues)
+    setChecked([])
+  }
+
+  return { fieldProps, handleSubmit, reset }
 }

@@ -7,14 +7,14 @@ import FormField from '../components/FormField/FormField.jsx'
 import MainNav from '../components/MainNav/MainNav.jsx'
 import Navbar from '../components/Navbar/Navbar.jsx'
 import { useUser } from '../context/UserContext.jsx'
-import { courses, officeName } from '../data/coursesData.js'
+import { officeName } from '../data/coursesData.js'
 import { getToday } from '../utils/date.js'
 import styles from './NewRequestPage.module.css'
 import layout from './pageLayout.module.css'
 
 const GENERAL = 'general'
 
-const courseOptions = [
+const getCourseOptions = (courses) => [
   { value: '', label: 'בחירת קורס' },
   ...courses.map(({ name }) => ({ value: name, label: name })),
   { value: GENERAL, label: 'כללי, מזכירות' },
@@ -30,15 +30,15 @@ const emptyMessages = {
 }
 
 /* Who a request can be sent to. The first one is selected automatically. */
-function getRecipients(course) {
+function getRecipients(course, courses) {
   if (!course) return []
   if (course === GENERAL) return [officeName]
   return [courses.find(({ name }) => name === course).lecturer, officeName]
 }
 
-function getRecipientOptions(course) {
+function getRecipientOptions(course, courses) {
   if (!course) return [{ value: '', label: 'קודם בוחרים קורס' }]
-  return getRecipients(course).map((name) => ({ value: name, label: name }))
+  return getRecipients(course, courses).map((name) => ({ value: name, label: name }))
 }
 
 /* Returns the error message of a field, or undefined if it is valid */
@@ -50,7 +50,7 @@ function getError(name, value) {
 }
 
 export default function NewRequestPage() {
-  const { user } = useUser()
+  const { user, courses } = useUser()
   const navigate = useNavigate()
   const [errors, setErrors] = useState({})
   const [values, setValues] = useState(() => ({
@@ -63,7 +63,7 @@ export default function NewRequestPage() {
 
   function updateField(name, value) {
     const changes = { [name]: value }
-    if (name === 'course') changes.recipient = getRecipients(value)[0] ?? ''
+    if (name === 'course') changes.recipient = getRecipients(value, courses)[0] ?? ''
 
     setValues((current) => ({ ...current, ...changes }))
     setErrors((current) => {
@@ -119,13 +119,13 @@ export default function NewRequestPage() {
               {...fieldProps('course')}
               type="select"
               label="באיזה קורס?"
-              options={courseOptions}
+              options={getCourseOptions(courses)}
             />
             <FormField
               {...fieldProps('recipient')}
               type="select"
               label="למי שלחת את הפנייה?"
-              options={getRecipientOptions(values.course)}
+              options={getRecipientOptions(values.course, courses)}
               disabled={!values.course}
             />
             <FormField

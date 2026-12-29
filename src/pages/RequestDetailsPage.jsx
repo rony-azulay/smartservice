@@ -58,6 +58,7 @@ export default function RequestDetailsPage() {
               />
 
               <form className={styles.form} onSubmit={handleSubmit}>
+                <p>קיבלת תשובה במייל או במערכת המכללה? אפשר לעדכן כאן.</p>
                 <FormField
                   type="select"
                   label="האם התקבלה תשובה?"
@@ -66,14 +67,16 @@ export default function RequestDetailsPage() {
                   value={status}
                   onChange={setStatus}
                 />
-                <FormField
-                  type="textarea"
-                  label="מה ענו לך?"
-                  name="answer"
-                  required={false}
-                  value={answer}
-                  onChange={setAnswer}
-                />
+                {status === 'answered' && (
+                  <FormField
+                    type="textarea"
+                    label="מה ענו לך?"
+                    name="answer"
+                    required={false}
+                    value={answer}
+                    onChange={setAnswer}
+                  />
+                )}
                 <Button type="submit" icon={Save}>
                   שמירה וחזרה לפניות
                 </Button>
